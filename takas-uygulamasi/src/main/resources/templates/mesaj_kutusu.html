@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mesajlarım - Kampüs Takas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body { background-color: #f4f4f4; padding-top: 80px; font-family: 'Segoe UI', sans-serif; }
+        .navbar-custom { background-color: #27255E !important; }
+        
+        .chat-list-card {
+            background: white;
+            border-radius: 0;
+            border-bottom: 1px solid #eee;
+            padding: 15px;
+            transition: 0.2s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .chat-list-card:hover { background-color: #f9f9f9; }
+        .chat-avatar {
+            width: 50px; height: 50px; background-color: #ddd; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; color: #555; font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">Kampüs Takas</a>
+             <div class="collapse navbar-collapse justify-content-end">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="/">Ana Sayfa</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#">Mesajlar</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4" style="max-width: 800px;">
+        <h3 class="mb-3" style="color: #27255E;">Sohbetler</h3>
+        
+        <div class="bg-white shadow-sm rounded overflow-hidden">
+            
+            <div th:each="mesaj : ${mesajlar}">
+                <a th:href="@{/sohbet(ilanId=${mesaj.ilan.id}, aliciId=${mesaj.gonderen.id == ben.id ? mesaj.alici.id : mesaj.gonderen.id})}" 
+                   class="chat-list-card d-flex align-items-center">
+                   
+                    <div class="chat-avatar me-3">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div class="flex-grow-1">
+                        <div class="d-flex justify-content-between">
+                            <span class="fw-bold" th:text="${mesaj.gonderen.id == ben.id ? mesaj.alici.adSoyad : mesaj.gonderen.adSoyad}">Kişi Adı</span>
+                            <small class="text-muted" th:text="${#temporals.format(mesaj.tarih, 'dd.MM HH:mm')}">Tarih</small>
+                        </div>
+                        
+                        <div class="d-flex align-items-center text-muted small mt-1">
+                            <i class="fas fa-tag me-1 text-primary"></i> 
+                            <span th:text="${mesaj.ilan.urunAdi}" class="me-2 fw-bold">Ürün</span>
+                            <span>- </span>
+                            <span th:text="${#strings.abbreviate(mesaj.icerik, 30)}" class="ms-1">Mesaj özeti...</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div th:if="${mesajlar.empty}" class="p-5 text-center text-muted">
+                <i class="far fa-comments fa-3x mb-3"></i>
+                <p>Henüz hiç sohbetiniz yok.</p>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

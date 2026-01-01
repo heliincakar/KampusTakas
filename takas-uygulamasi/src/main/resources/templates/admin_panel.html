@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Paneli - Kampüs Takas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="fas fa-user-shield"></i> Admin Paneli</a>
+            <a href="/" class="btn btn-outline-light btn-sm">Siteye Dön</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <h4 class="mb-3 text-primary"><i class="fas fa-clock"></i> Onay Bekleyen İlanlar</h4>
+        <div class="card shadow-sm mb-5">
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Resim</th>
+                            <th>Başlık</th>
+                            <th>Kullanıcı</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="ilan : ${bekleyenIlanlar}">
+                            <td><img th:src="${ilan.fotografUrl}" width="50"></td>
+                            <td th:text="${ilan.urunAdi}">Ürün</td>
+                            <td th:text="${ilan.kullanici.adSoyad}">Kişi</td>
+                            <td>
+                                <a th:href="@{/admin/ilan-onayla/{id}(id=${ilan.id})}" class="btn btn-success btn-sm"><i class="fas fa-check"></i> Onayla</a>
+                                <a th:href="@{/admin/ilan-sil/{id}(id=${ilan.id})}" class="btn btn-danger btn-sm" onclick="return confirm('Siliniyor?')"><i class="fas fa-trash"></i> Reddet</a>
+                                <a th:href="@{/ilanlar/detay/{id}(id=${ilan.id})}" target="_blank" class="btn btn-info btn-sm text-white"><i class="fas fa-eye"></i> İncele</a>
+                            </td>
+                        </tr>
+                        <tr th:if="${bekleyenIlanlar.empty}">
+                            <td colspan="4" class="text-center py-3 text-muted">Bekleyen ilan yok. Harika! 🎉</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <h4 class="mb-3 text-danger"><i class="fas fa-exclamation-triangle"></i> Şikayetler</h4>
+        <div class="card shadow-sm">
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Tür</th>
+                            <th>Şikayet Eden</th>
+                            <th>Açıklama</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="sikayet : ${sikayetler}">
+                            <td><span class="badge bg-warning text-dark" th:text="${sikayet.konu}">MESAJ</span></td>
+                            <td th:text="${sikayet.sikayetEden.adSoyad}">Kişi</td>
+                            <td th:text="${sikayet.aciklama}">Açıklama</td>
+                            <td>
+                                <a th:href="@{/admin/sikayet-sil/{id}(id=${sikayet.id})}" class="btn btn-secondary btn-sm"><i class="fas fa-archive"></i> Arşivle</a>
+                            </td>
+                        </tr>
+                        <tr th:if="${sikayetler.empty}">
+                            <td colspan="4" class="text-center py-3 text-muted">Tertemiz! Hiç şikayet yok. 🛡️</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

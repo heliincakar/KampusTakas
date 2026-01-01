@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mesaj Gönder</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+    <header>
+        <a th:href="@{/}"><img th:src="@{/logo-icon.png}" alt="Logo" class="logo" style="width:50px;"></a>
+        <nav>
+            <a th:href="@{/}">Ana Sayfa</a>
+            <a th:href="@{/mesajlar}">Gelen Kutusu</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="form-container" style="width: 600px;">
+            
+            <div th:if="${alici != null}">
+                <h3>Cevap Yaz</h3>
+                <p><strong>Kime:</strong> <span th:text="${alici.kullaniciAdi}">Kullanıcı</span></p>
+                <p><strong>Konu İlan:</strong> <span th:text="${ilan.urunAdi}">Ürün</span></p>
+
+                <form th:action="@{/mesajlar/cevapla/gonder}" method="post" th:object="${yeniMesaj}">
+                    <input type="hidden" name="ilanId" th:value="${ilan.id}">
+                    <input type="hidden" name="aliciId" th:value="${alici.id}">
+                    
+                    <div class="form-group">
+                        <label>Mesajınız:</label>
+                        <textarea th:field="*{icerik}" rows="5" style="width:100%; padding:10px; border-radius:5px; border:1px solid #ddd;" required></textarea>
+                    </div>
+                    <button type="submit" class="form-btn">Cevabı Gönder</button>
+                </form>
+            </div>
+
+            <div th:if="${alici == null}">
+                <h3>Satıcıya Sor</h3>
+                <p><strong>Satıcı:</strong> <span th:text="${ilan.kullanici.kullaniciAdi}">Satıcı</span></p>
+                <p><strong>İlan:</strong> <span th:text="${ilan.urunAdi}">Ürün</span></p>
+
+                <form th:action="@{/mesajlar/gonder/{id}(id=${ilan.id})}" method="post" th:object="${yeniMesaj}">
+                    
+                    <div class="form-group">
+                        <label>Sorunuz:</label>
+                        <textarea th:field="*{icerik}" rows="5" 
+                                  placeholder="Ürün hala satılık mı?" 
+                                  style="width:100%; padding:10px; border-radius:5px; border:1px solid #ddd;" required></textarea>
+                    </div>
+
+                    <button type="submit" class="form-btn">Gönder</button>
+                    <a th:href="@{/ilanlar/detay/{id}(id=${ilan.id})}" style="display:block; text-align:center; margin-top:10px; color:#666;">İptal</a>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

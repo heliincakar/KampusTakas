@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Hata!</title>
+</head>
+<body>
+    <h1>Bir Hata Oluştu</h1>
+    <p th:text="${status} + ' - ' + ${error}"></p>
+    
+    <p style="color: red; font-weight: bold;" th:text="${'Yönetici Mesajı: ' + #object['Yönetici Mesajı']}"></p>
+</body>
+</html>

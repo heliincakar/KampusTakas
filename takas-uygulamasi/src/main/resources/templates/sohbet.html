@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sohbet - Kampüs Takas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body { background-color: #e5ddd5; padding-top: 80px; font-family: 'Segoe UI', sans-serif; }
+        .navbar-custom { background-color: #27255E !important; }
+        
+        .chat-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #efe7dd;
+            height: 80vh;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background-color: #27255E;
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .product-thumb { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; margin-right: 15px; border: 2px solid white; }
+        
+        .chat-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');
+            background-size: 400px;
+            opacity: 0.9;
+        }
+
+        .message {
+            max-width: 70%;
+            margin-bottom: 10px;
+            padding: 10px 15px;
+            border-radius: 10px;
+            position: relative;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .message-in {
+            background-color: #ffffff;
+            align-self: flex-start;
+            border-top-left-radius: 0;
+            float: left;
+            clear: both;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+        }
+
+        .message-out {
+            background-color: #dcf8c6;
+            align-self: flex-end;
+            border-top-right-radius: 0;
+            float: right;
+            clear: both;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+        }
+
+        .msg-time {
+            display: block;
+            font-size: 0.7rem;
+            color: #999;
+            text-align: right;
+            margin-top: 5px;
+        }
+
+        .chat-footer {
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-top: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="fas fa-chevron-left"></i> Ana Sayfa</a>
+        </div>
+    </nav>
+
+    <div class="container mt-3">
+        <div class="chat-container">
+            
+			<div class="chat-header justify-content-between">
+			                <div class="d-flex align-items-center">
+			                    <img th:src="${ilan.fotografUrl != null ? ilan.fotografUrl : 'https://via.placeholder.com/50'}" class="product-thumb">
+			                    <div>
+			                        <div class="fw-bold" th:text="${ilan.urunAdi}">Ürün Adı</div>
+			                        <small style="opacity: 0.8;">
+			                            <i class="fas fa-user"></i> <span th:text="${karsiTaraf.adSoyad}">Satıcı</span>
+			                        </small>
+			                    </div>
+			                </div>
+			                
+			                <button class="btn btn-sm btn-outline-danger text-white border-white" data-bs-toggle="modal" data-bs-target="#sikayetModal">
+			                    <i class="fas fa-exclamation-circle"></i> Şikayet
+			                </button>
+			            </div>
+
+            <div class="chat-body" id="chatBox">
+                <div th:each="msg : ${sohbetGecmisi}">
+                    
+                    <div th:if="${msg.gonderen.id == ben.id}" class="message message-out">
+                        <span th:text="${msg.icerik}">Selamün aleyküm</span>
+                        <span class="msg-time" th:text="${#temporals.format(msg.tarih, 'HH:mm')}">14:30</span>
+                    </div>
+
+                    <div th:if="${msg.gonderen.id != ben.id}" class="message message-in">
+                        <span th:text="${msg.icerik}">Aleyküm selam kardeşim</span>
+                        <span class="msg-time" th:text="${#temporals.format(msg.tarih, 'HH:mm')}">14:32</span>
+                    </div>
+
+                </div>
+                
+                <div th:if="${sohbetGecmisi.empty}" class="text-center mt-5 text-muted">
+                    <span class="badge bg-light text-dark p-2">Henüz mesaj yok. İlk mesajı sen at! 👋</span>
+                </div>
+            </div>
+
+            <div class="chat-footer">
+                <form th:action="@{/mesajlar/gonder}" method="post" class="d-flex">
+                    <input type="hidden" name="ilanId" th:value="${ilan.id}">
+                    <input type="hidden" name="aliciId" th:value="${karsiTaraf.id}">
+                    
+                    <input type="text" name="icerik" class="form-control me-2" placeholder="Bir mesaj yazın..." required autocomplete="off" style="border-radius: 20px;">
+                    <button type="submit" class="btn btn-success rounded-circle" style="width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+	<div class="modal fade" id="sikayetModal" tabindex="-1">
+	        <div class="modal-dialog">
+	            <div class="modal-content">
+	                <form action="/sikayet/et" method="post">
+	                    <div class="modal-header">
+	                        <h5 class="modal-title">Bu Sohbeti Şikayet Et</h5>
+	                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+	                    </div>
+	                    <div class="modal-body">
+	                        <input type="hidden" name="konu" value="MESAJ">
+	                        <input type="hidden" name="ilgiliId" th:value="${karsiTaraf.id}"> <input type="hidden" name="returnUrl" th:value="'/sohbet?ilanId=' + ${ilan.id} + '&aliciId=' + ${karsiTaraf.id}">
+	                        
+	                        <div class="mb-3">
+	                            <label>Şikayet Nedeni:</label>
+	                            <textarea name="aciklama" class="form-control" rows="3" required placeholder="Hakaret, dolandırıcılık vb..."></textarea>
+	                        </div>
+	                    </div>
+	                    <div class="modal-footer">
+	                        <button type="submit" class="btn btn-danger">Şikayet Gönder</button>
+	                    </div>
+	                </form>
+	            </div>
+	        </div>
+	    </div>
+	    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

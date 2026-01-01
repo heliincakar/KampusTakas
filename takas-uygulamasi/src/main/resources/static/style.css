@@ -1,0 +1,120 @@
+/* --- style.css - DÜZELTİLMİŞ VERSİYON --- */
+
+/* 1. GENEL */
+body {
+    background-color: #f4f4f4;
+    font-family: 'Segoe UI', sans-serif;
+    padding-top: 80px; /* Header sabit olduğu için */
+    margin: 0;
+}
+
+/* 2. HEADER (SABİT MENÜ) */
+.navbar-custom {
+    background-color: #27255E !important; /* Lacivert */
+    padding: 10px 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    position: fixed; /* Sabitleme */
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 24px;
+    color: #fff !important;
+    display: flex;
+    align-items: center;
+}
+
+.logo-img {
+    height: 40px; /* Logo boyunu sabitledik */
+    margin-right: 10px;
+    width: auto;
+}
+
+.nav-link {
+    color: #fff !important;
+    margin: 0 10px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #7DCCFF !important; /* Açık Mavi */
+}
+
+/* 3. GİRİŞ KUTUSU (Login Box) */
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh; /* Ekranın ortasında durması için */
+}
+
+.form-container {
+    background-color: #fff;
+    width: 100%;
+    max-width: 400px; /* Kutunun genişliğini sınırladık! */
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.form-container h2 {
+    color: #27255E;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* Input Alanları */
+.form-control {
+    border-radius: 20px;
+    padding: 10px 20px;
+    border: 1px solid #ddd;
+    margin-bottom: 15px;
+}
+
+.form-control:focus {
+    border-color: #7DCCFF;
+    box-shadow: 0 0 0 0.2rem rgba(125, 204, 255, 0.25);
+}
+
+/* 4. BUTONLAR */
+.btn-primary {
+    background-color: #7DCCFF !important;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 30px;
+    font-weight: bold;
+    color: #fff;
+    width: 100%; /* Butonu kutuya yay */
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #5ab9e6 !important;
+    transform: translateY(-2px);
+}
+
+.btn-outline-light {
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.5);
+    color: #fff;
+}
+
+.btn-outline-light:hover {
+    background-color: #fff !important;
+    color: #27255E !important;
+}
+
+/* 5. LANDING PAGE (HERO) */
+.hero-section {
+    background: linear-gradient(135deg, #27255E 0%, #1F1D43 100%);
+    color: white;
+    padding: 100px 0;
+    text-align: center;
+    margin-top: -20px; /* Boşluk kalmasın */
+    border-radius: 0 0 50px 50px;
+}
